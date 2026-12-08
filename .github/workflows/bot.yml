@@ -1,0 +1,16 @@
+name: bot
+on:
+  schedule:
+    - cron: "0 4,10,16 * * *"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install vk_api requests
+      - run: python bot.py
+        env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
