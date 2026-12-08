@@ -2,6 +2,7 @@ name: bot
 on:
   schedule:
     - cron: "0 4,10,16 * * *"
+  workflow_dispatch:
 jobs:
   run:
     runs-on: ubuntu-latest
